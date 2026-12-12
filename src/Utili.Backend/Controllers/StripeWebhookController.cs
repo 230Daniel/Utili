@@ -10,6 +10,7 @@ using Utili.Database;
 using Utili.Database.Entities;
 using Stripe;
 using Subscription = Stripe.Subscription;
+using System.Linq;
 
 namespace Utili.Backend.Controllers;
 
@@ -82,7 +83,7 @@ public class StripeWebhookController : Controller
                                 "trialing" => SubscriptionStatus.Trialing,
                                 _ => throw new ArgumentException($"Unknown value for subscription {subscription.Id} status: {subscription.Status}")
                             },
-                            ExpiresAt = subscription.CurrentPeriodEnd.AddHours(2)
+                            ExpiresAt = subscription.Items.Single().CurrentPeriodEnd.AddHours(2)
                         };
 
                         _dbContext.Subscriptions.Add(dbSubscription);
@@ -109,7 +110,7 @@ public class StripeWebhookController : Controller
                         "trialing" => SubscriptionStatus.Trialing,
                         _ => throw new ArgumentException($"Unknown value for subscription {subscription.Id} status: {subscription.Status}")
                     };
-                    dbSubscription.ExpiresAt = subscription.CurrentPeriodEnd.AddHours(2);
+                    dbSubscription.ExpiresAt = subscription.Items.Single().CurrentPeriodEnd.AddHours(2);
 
                     _dbContext.Subscriptions.Update(dbSubscription);
                     await _dbContext.SaveChangesAsync();

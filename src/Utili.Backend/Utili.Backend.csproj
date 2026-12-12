@@ -7,15 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AspNet.Security.OAuth.Discord" Version="6.0.15" />
+    <PackageReference Include="AspNet.Security.OAuth.Discord" Version="10.1.0" />
     <PackageReference Include="AspNetCoreRateLimit" Version="3.2.2" />
-    <PackageReference Include="AutoMapper" Version="10.1.1" />
-    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
-    <PackageReference Include="Disqord.OAuth2" Version="1.0.0-alpha5.115" />
-    <PackageReference Include="Disqord.Rest" Version="1.0.0-alpha5.115" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="6.0.0" />
-    <PackageReference Include="Stripe.net" Version="39.119.0" />
-    <PackageReference Include="Serilog.AspNetCore" Version="5.0.0" />
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="Disqord.OAuth2" Version="1.0.0-alpha5.117" />
+    <PackageReference Include="Disqord.Rest" Version="1.0.0-alpha5.117" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.16" />
+    <PackageReference Include="Stripe.net" Version="53.2.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
