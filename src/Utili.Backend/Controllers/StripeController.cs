@@ -45,7 +45,7 @@ public class StripeController : Controller
         {
             SuccessUrl = $"{_configuration["Frontend:Origin"]}/premium/thankyou",
             CancelUrl = $"{_configuration["Frontend:Origin"]}/premium",
-            PaymentMethodTypes = new List<string>
+            AllowedPaymentMethodTypes = new List<string>
             {
                 "card"
             },
